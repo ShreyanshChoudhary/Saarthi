@@ -1,0 +1,219 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Saarthi design system — "clinical command ledger".
+ * Cool slate surfaces, blue primary actions, marigold for urgency, crimson for critical.
+ * IBM Plex Sans is used throughout; IBM Plex Mono is reserved for data and timers.
+ */
+
+@theme inline {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-critical: var(--critical);
+  --color-critical-foreground: var(--critical-foreground);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-border: var(--ink-border);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: oklch(0.975 0.008 250);
+  --foreground: oklch(0.22 0.025 255);
+  --card: oklch(0.993 0.004 250);
+  --card-foreground: oklch(0.22 0.025 255);
+  --popover: oklch(0.993 0.004 250);
+  --popover-foreground: oklch(0.22 0.025 255);
+  --primary: oklch(0.48 0.12 250);
+  --primary-foreground: oklch(0.98 0.01 250);
+  --primary-glow: oklch(0.62 0.14 250);
+  --secondary: oklch(0.94 0.025 250);
+  --secondary-foreground: oklch(0.28 0.06 255);
+  --muted: oklch(0.945 0.01 250);
+  --muted-foreground: oklch(0.5 0.025 255);
+  --accent: oklch(0.93 0.04 245);
+  --accent-foreground: oklch(0.35 0.08 250);
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: oklch(0.98 0.01 25);
+  --success: oklch(0.55 0.12 235);
+  --success-foreground: oklch(0.98 0.01 235);
+  --warning: oklch(0.8 0.15 78);
+  --warning-foreground: oklch(0.3 0.07 60);
+  --critical: oklch(0.55 0.2 25);
+  --critical-foreground: oklch(0.98 0.01 25);
+  --ink: oklch(0.21 0.025 255);
+  --ink-foreground: oklch(0.95 0.015 250);
+  --ink-muted: oklch(0.68 0.025 250);
+  --ink-border: oklch(0.32 0.03 255);
+  --border: oklch(0.89 0.014 250);
+  --input: oklch(0.87 0.016 250);
+  --ring: oklch(0.55 0.12 250);
+  --chart-1: oklch(0.48 0.12 250);
+  --chart-2: oklch(0.78 0.15 70);
+  --chart-3: oklch(0.55 0.2 25);
+  --chart-4: oklch(0.62 0.14 250);
+  --chart-5: oklch(0.5 0.06 280);
+  --sidebar: oklch(0.21 0.025 255);
+  --sidebar-foreground: oklch(0.92 0.015 250);
+  --sidebar-primary: oklch(0.72 0.12 245);
+  --sidebar-primary-foreground: oklch(0.22 0.04 255);
+  --sidebar-accent: oklch(0.28 0.03 255);
+  --sidebar-accent-foreground: oklch(0.97 0.01 250);
+  --sidebar-border: oklch(0.32 0.03 255);
+  --sidebar-ring: oklch(0.62 0.14 250);
+
+  --gradient-ink: radial-gradient(120% 90% at 0% 0%, oklch(0.3 0.06 250) 0%, var(--ink) 55%, oklch(0.17 0.025 255) 100%);
+  --gradient-alert: linear-gradient(100deg, var(--critical) 0%, oklch(0.62 0.19 40) 100%);
+  --shadow-card: 0 1px 0 oklch(0.22 0.025 255 / 4%), 0 8px 24px -16px oklch(0.22 0.025 255 / 25%);
+  --shadow-lift: 0 18px 40px -20px oklch(0.22 0.025 255 / 40%);
+  --shadow-alert: 0 12px 36px -12px color-mix(in oklab, var(--critical) 55%, transparent);
+}
+
+.login-page {
+  --background: oklch(0.975 0.008 85);
+  --foreground: oklch(0.22 0.03 168);
+  --card: oklch(0.993 0.004 85);
+  --card-foreground: oklch(0.22 0.03 168);
+  --popover: oklch(0.993 0.004 85);
+  --popover-foreground: oklch(0.22 0.03 168);
+  --primary: oklch(0.42 0.085 165);
+  --primary-foreground: oklch(0.98 0.01 120);
+  --muted-foreground: oklch(0.5 0.025 160);
+  --border: oklch(0.89 0.014 90);
+  --input: oklch(0.87 0.016 90);
+  --ring: oklch(0.55 0.1 165);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+@utility bg-gradient-ink {
+  background-image: var(--gradient-ink);
+}
+
+@utility bg-gradient-alert {
+  background-image: var(--gradient-alert);
+}
+
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+@utility shadow-lift {
+  box-shadow: var(--shadow-lift);
+}
+
+@utility shadow-alert {
+  box-shadow: var(--shadow-alert);
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility ledger-grid {
+  background-image:
+    linear-gradient(to right, oklch(1 0 0 / 5%) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(1 0 0 / 5%) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--critical) 55%, transparent); }
+  70% { box-shadow: 0 0 0 10px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+@utility animate-pulse-ring {
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@utility animate-rise {
+  animation: rise-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
